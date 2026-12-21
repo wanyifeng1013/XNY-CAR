@@ -10,3 +10,6 @@ package-lock.json
 .DS_Store
 Thumbs.db
 *.log
+
+# WorkBuddy 应用预览卡标记（内部文件，不进仓库）
+.wbapp_*.genie
