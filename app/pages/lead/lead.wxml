@@ -1,0 +1,81 @@
+<view class="page">
+    <view class="head">
+        <text class="head-title">免费获取购车方案</text>
+        <text class="head-desc">留下联系方式，顾问会根据您的线路，出一版购车与运营测算</text>
+    </view>
+
+    <view class="section" wx:if="{{!submitted}}">
+        <view class="card form-card">
+            <view class="field {{errorField === 'name' ? 'field-error' : ''}}">
+                <text class="field-label">您的称呼</text>
+                <input
+                    class="field-input"
+                    placeholder="例如：王师傅 / 李经理"
+                    placeholder-class="ph"
+                    maxlength="20"
+                    value="{{name}}"
+                    bindinput="onName"
+                />
+            </view>
+
+            <view class="field {{errorField === 'phone' ? 'field-error' : ''}}">
+                <text class="field-label">手机号</text>
+                <input
+                    class="field-input"
+                    type="number"
+                    placeholder="顾问回电用，不会外泄"
+                    placeholder-class="ph"
+                    maxlength="11"
+                    value="{{phone}}"
+                    bindinput="onPhone"
+                />
+            </view>
+
+            <view class="field">
+                <text class="field-label">意向车型</text>
+                <picker mode="selector" range="{{truckNames}}" value="{{truckIndex}}" bindchange="onTruckChange">
+                    <view class="field-picker">
+                        <text class="field-picker-text">{{truckNames[truckIndex]}}</text>
+                        <text class="field-picker-arrow">▾</text>
+                    </view>
+                </picker>
+            </view>
+
+            <view class="field">
+                <text class="field-label">线路 / 需求（选填）</text>
+                <textarea
+                    class="field-textarea"
+                    placeholder="例如：港口倒短，单程 80 公里，一天 4 趟，想算下几年回本"
+                    placeholder-class="ph"
+                    maxlength="200"
+                    auto-height
+                    value="{{need}}"
+                    bindinput="onNeed"
+                ></textarea>
+            </view>
+
+            <view class="form-error" wx:if="{{error}}">
+                <text class="form-error-text">{{error}}</text>
+            </view>
+
+            <view
+                class="btn btn-primary btn-block submit-btn {{submitting ? 'btn-disabled' : ''}}"
+                hover-class="btn-hover"
+                bindtap="submit"
+            >{{submitting ? '正在提交…' : '提交，等顾问联系我'}}</view>
+            <text class="privacy-note">信息仅用于本次购车咨询，不会用于其他用途</text>
+        </view>
+    </view>
+
+    <view class="section" wx:else>
+        <view class="card done">
+            <view class="done-mark">✓</view>
+            <text class="done-title">{{submittedName}}，已收到您的需求</text>
+            <text class="done-desc">顾问会在 2 小时内（{{brand.serviceHours}}）电话联系您，请留意来电。</text>
+            <text class="done-desc">也可以先问问 AI 顾问，提前了解车型和成本。</text>
+            <view class="btn btn-primary btn-block done-btn" hover-class="btn-hover" bindtap="goAdvisor">继续问问 AI 顾问</view>
+            <view class="btn btn-ghost btn-block done-btn" hover-class="btn-hover" bindtap="backHome">返回首页</view>
+            <text class="done-link" bindtap="goLeads">查看已提交的线索 ›</text>
+        </view>
+    </view>
+</view>

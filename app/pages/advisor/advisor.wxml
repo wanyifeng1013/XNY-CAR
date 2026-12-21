@@ -1,0 +1,85 @@
+<view class="chat-page">
+    <view class="intro">
+        <view class="intro-avatar">AI</view>
+        <view class="intro-text">
+            <text class="intro-title">AI 选车顾问</text>
+            <text class="intro-sub">续航 · 补能 · 成本 · 政策 · 选型，有问必答</text>
+        </view>
+        <text class="intro-clear" bindtap="onClear">清空</text>
+    </view>
+
+    <scroll-view
+        class="chat-scroll"
+        scroll-y
+        scroll-into-view="{{scrollIntoId}}"
+        scroll-with-animation
+        enhanced
+        show-scrollbar="{{false}}"
+    >
+        <view class="chat-body">
+            <view
+                class="msg msg-{{item.role}}"
+                wx:for="{{messages}}"
+                wx:key="id"
+                id="{{item.id}}"
+            >
+                <view class="avatar" wx:if="{{item.role === 'assistant'}}">AI</view>
+                <view class="bubble-wrap">
+                    <view class="bubble bubble-{{item.role}}">
+                        <text class="bubble-text" user-select="{{true}}">{{item.text}}</text>
+                    </view>
+
+                    <view
+                        class="lead-entry"
+                        wx:if="{{index === messages.length - 1 && item.role === 'assistant' && item.needLead && !typing}}"
+                        hover-class="btn-hover"
+                        bindtap="goLead"
+                    >
+                        <text class="lead-entry-text">预约顾问回电</text>
+                    </view>
+
+                    <view
+                        class="quick-row"
+                        wx:if="{{index === messages.length - 1 && item.role === 'assistant' && !typing && item.quickReplies.length > 0}}"
+                    >
+                        <view
+                            class="quick-chip"
+                            wx:for="{{item.quickReplies}}"
+                            wx:for-item="q"
+                            wx:key="*this"
+                            data-text="{{q}}"
+                            hover-class="quick-chip-hover"
+                            bindtap="onQuickTap"
+                        >{{q}}</view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="msg msg-assistant" wx:if="{{typing}}" id="typing-bubble">
+                <view class="avatar">AI</view>
+                <view class="bubble bubble-assistant">
+                    <text class="bubble-text bubble-typing">正在输入…</text>
+                </view>
+            </view>
+
+            <view class="chat-pad"></view>
+        </view>
+    </scroll-view>
+
+    <view class="composer">
+        <input
+            class="composer-input"
+            placeholder="问问续航、补能、省钱、选车…"
+            placeholder-class="composer-placeholder"
+            value="{{inputValue}}"
+            confirm-type="send"
+            cursor-spacing="20"
+            bindinput="onInput"
+            bindconfirm="onSend"
+        />
+        <view
+            class="composer-send {{inputValue ? 'composer-send-on' : ''}}"
+            bindtap="onSend"
+        >发送</view>
+    </view>
+</view>

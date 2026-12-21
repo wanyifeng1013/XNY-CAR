@@ -1,0 +1,40 @@
+<view class="page">
+    <view class="head">
+        <text class="head-title">客户线索</text>
+        <text class="head-desc" wx:if="{{total > 0}}">共 {{total}} 位客户留了联系方式，点电话即可复制</text>
+        <text class="head-desc" wx:else>访客在小程序里提交后，会出现在这里</text>
+    </view>
+
+    <view class="list" wx:if="{{total > 0}}">
+        <view class="lead-card" wx:for="{{leads}}" wx:key="id">
+            <view class="lead-top">
+                <view class="lead-who">
+                    <text class="lead-name">{{item.name}}</text>
+                    <text class="lead-truck">{{item.truck}}</text>
+                </view>
+                <text class="lead-time">{{item.timeText}}</text>
+            </view>
+
+            <view class="lead-phone" hover-class="lead-phone-hover" data-phone="{{item.phone}}" bindtap="onCopyPhone">
+                <text class="lead-phone-text">{{item.phone}}</text>
+                <text class="lead-copy">复制</text>
+            </view>
+
+            <text class="lead-need" wx:if="{{item.need}}">{{item.need}}</text>
+
+            <view class="lead-foot">
+                <text class="lead-source">来源：{{item.source}}</text>
+                <text class="lead-del" data-id="{{item.id}}" bindtap="onRemove">删除</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="empty-wrap" wx:else>
+        <view class="empty">
+            <view class="empty-mark">○</view>
+            <text class="empty-title">还没有客户线索</text>
+            <text class="empty-desc">把小程序分享给客户，或让客户点「免费获取购车方案」留电话，线索会自动出现在这里。</text>
+            <view class="btn btn-primary btn-sm empty-action" hover-class="btn-hover" bindtap="goHome">去首页看看</view>
+        </view>
+    </view>
+</view>

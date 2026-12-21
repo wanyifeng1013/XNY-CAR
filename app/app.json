@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/catalog/catalog",
+    "pages/advisor/advisor",
+    "pages/me/me",
+    "pages/truck/truck",
+    "pages/lead/lead",
+    "pages/leads/leads",
+    "pages/upload/upload"
+  ],
+  "window": {
+    "navigationBarTitleText": "绿途新能源重卡",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f6f5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a9894",
+    "selectedColor": "#0e7c66",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/catalog/catalog",
+        "text": "车型",
+        "iconPath": "assets/tab/truck.png",
+        "selectedIconPath": "assets/tab/truck-active.png"
+      },
+      {
+        "pagePath": "pages/advisor/advisor",
+        "text": "顾问",
+        "iconPath": "assets/tab/chat.png",
+        "selectedIconPath": "assets/tab/chat-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "工作台",
+        "iconPath": "assets/tab/grid.png",
+        "selectedIconPath": "assets/tab/grid-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,122 @@
+.head {
+    padding: 40rpx 32rpx 0;
+}
+
+.head-title {
+    display: block;
+    font-size: 46rpx;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 1rpx;
+}
+
+.head-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: #6b7a75;
+}
+
+.list {
+    padding: 32rpx 32rpx 0;
+}
+
+.lead-card {
+    margin-bottom: 24rpx;
+    padding: 30rpx 32rpx;
+    border-radius: 28rpx;
+    background: #ffffff;
+}
+
+.lead-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.lead-who {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    margin-right: 16rpx;
+}
+
+.lead-name {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #10211c;
+}
+
+.lead-truck {
+    margin-top: 4rpx;
+    font-size: 23rpx;
+    color: #6b7a75;
+}
+
+.lead-time {
+    flex-shrink: 0;
+    font-size: 22rpx;
+    color: #9aa8a4;
+}
+
+.lead-phone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22rpx;
+    padding: 18rpx 24rpx;
+    border-radius: 18rpx;
+    background: #f1f5f3;
+}
+
+.lead-phone-hover {
+    background: #e6eeeb;
+}
+
+.lead-phone-text {
+    font-size: 32rpx;
+    font-weight: 700;
+    letter-spacing: 2rpx;
+    color: #0e7c66;
+}
+
+.lead-copy {
+    padding: 4rpx 18rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    font-size: 22rpx;
+    color: #0e7c66;
+}
+
+.lead-need {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    line-height: 1.65;
+    color: #3d4c47;
+}
+
+.lead-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22rpx;
+    padding-top: 20rpx;
+    border-top: 2rpx solid #eef2f0;
+}
+
+.lead-source {
+    font-size: 22rpx;
+    color: #9aa8a4;
+}
+
+.lead-del {
+    padding: 6rpx 4rpx 6rpx 24rpx;
+    font-size: 23rpx;
+    color: #c0392b;
+}
+
+.empty-wrap {
+    padding: 32rpx;
+}

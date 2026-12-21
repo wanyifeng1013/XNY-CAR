@@ -1,0 +1,56 @@
+<view class="page">
+    <view class="head">
+        <text class="head-title">上传实拍素材</text>
+        <text class="head-desc">传上来的图片和视频会展示在首页「实拍现场」，客户打开小程序就能看到真实的车。</text>
+    </view>
+
+    <view class="section">
+        <view class="upload-card" hover-class="upload-card-hover" bindtap="onChoose">
+            <view class="upload-plus">{{uploading ? '···' : '＋'}}</view>
+            <text class="upload-title">{{uploading ? '正在保存…' : '选择图片 / 视频'}}</text>
+            <text class="upload-desc">从相册选择或直接拍摄，一次最多 9 个</text>
+        </view>
+        <text class="limit-tip">图片 ≤ 10MB，视频 ≤ 50MB（最长 60 秒）；素材保存在本机，仅本机可见</text>
+    </view>
+
+    <view class="section">
+        <view class="section-head">
+            <text class="section-title">已上传（{{items.length}}）</text>
+        </view>
+
+        <view class="grid" wx:if="{{items.length > 0}}">
+            <view
+                class="cell"
+                wx:for="{{items}}"
+                wx:key="id"
+                data-index="{{index}}"
+                bindtap="onPreview"
+            >
+                <image
+                    wx:if="{{item.type === 'image' || item.poster}}"
+                    class="cell-img"
+                    src="{{item.type === 'video' ? item.poster : item.filePath}}"
+                    mode="aspectFill"
+                ></image>
+                <view wx:else class="cell-img cell-fallback">
+                    <text class="cell-fallback-text">视频</text>
+                </view>
+                <view class="cell-play" wx:if="{{item.type === 'video'}}">
+                    <text class="cell-play-icon">▶</text>
+                </view>
+                <view class="cell-del" data-id="{{item.id}}" catchtap="onRemove">
+                    <text class="cell-del-icon">×</text>
+                </view>
+                <view class="cell-foot">
+                    <text class="cell-time">{{item.timeText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty" wx:else>
+            <view class="empty-mark">+</view>
+            <text class="empty-title">还没有素材</text>
+            <text class="empty-desc">点上面的按钮，把车队的实拍照片和视频传上来</text>
+        </view>
+    </view>
+</view>

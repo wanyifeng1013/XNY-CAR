@@ -1,0 +1,147 @@
+<view class="page">
+    <!-- 首屏 -->
+    <view class="hero">
+        <view class="hero-glow"></view>
+        <text class="hero-eyebrow">{{brand.name}} · 纯电 / 换电 / 增程</text>
+        <view class="hero-title">
+            <text class="hero-line">每一公里，</text>
+            <text class="hero-line">都在为您省钱</text>
+        </view>
+        <text class="hero-sub">{{brand.tagline}}</text>
+
+        <view class="hero-actions">
+            <view class="btn btn-hero-primary hero-btn" hover-class="btn-hover" bindtap="goLead">免费获取购车方案</view>
+            <view class="btn btn-hero-ghost hero-btn" hover-class="btn-hover" bindtap="goAdvisor">问问 AI 顾问</view>
+        </view>
+
+        <view class="hero-stats">
+            <view class="hero-stat">
+                <text class="hero-stat-num">≈1.2 元</text>
+                <text class="hero-stat-label">每公里电费</text>
+            </view>
+            <view class="hero-stat-divider"></view>
+            <view class="hero-stat">
+                <text class="hero-stat-num">8 年</text>
+                <text class="hero-stat-label">三电质保</text>
+            </view>
+            <view class="hero-stat-divider"></view>
+            <view class="hero-stat">
+                <text class="hero-stat-num">40 分钟</text>
+                <text class="hero-stat-label">双枪快充</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 算一笔账 -->
+    <view class="section calc-wrap">
+        <view class="card calc-card">
+            <view class="calc-head">
+                <text class="calc-title">算一笔账</text>
+                <text class="calc-tag">按年跑 10 万公里估算</text>
+            </view>
+            <view class="calc-main">
+                <text class="calc-num">12 万+</text>
+                <text class="calc-unit">元 / 年</text>
+            </view>
+            <text class="calc-desc">柴油重卡约 2.3 元/公里，纯电重卡约 1.2 元/公里，光能源费用一年就省这么多。</text>
+            <view class="btn btn-primary calc-btn" hover-class="btn-hover" bindtap="askCalc">帮我算省多少</view>
+        </view>
+    </view>
+
+    <!-- 推荐车型 -->
+    <view class="section">
+        <view class="section-head">
+            <text class="section-title">推荐车型</text>
+            <text class="section-more" bindtap="goCatalog">查看全部 ›</text>
+        </view>
+        <scroll-view class="truck-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+            <view
+                class="truck-card"
+                wx:for="{{trucks}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bindtap="goTruck"
+            >
+                <view class="truck-cover" style="background: linear-gradient(135deg, {{item.coverFrom}}, {{item.coverTo}});">
+                    <text class="truck-model">{{item.model}}</text>
+                    <text class="truck-tag">{{item.tag}}</text>
+                </view>
+                <view class="truck-body">
+                    <text class="truck-name">{{item.name}}</text>
+                    <text class="truck-scene">{{item.sceneTag}}</text>
+                    <view class="truck-meta">
+                        <text class="truck-range">续航 {{item.range}}</text>
+                        <text class="truck-price">{{item.price}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+
+    <!-- 实拍现场 -->
+    <view class="section">
+        <view class="section-head">
+            <text class="section-title">实拍现场</text>
+            <text class="section-more" bindtap="goUpload">上传素材 ›</text>
+        </view>
+
+        <view class="media-grid" wx:if="{{media.length > 0}}">
+            <view
+                class="media-item"
+                wx:for="{{media}}"
+                wx:key="id"
+                data-index="{{index}}"
+                bindtap="onTapMedia"
+            >
+                <image
+                    wx:if="{{item.type === 'image' || item.poster}}"
+                    class="media-img"
+                    src="{{item.type === 'video' ? item.poster : item.filePath}}"
+                    mode="aspectFill"
+                ></image>
+                <view wx:else class="media-img media-fallback">
+                    <text class="media-fallback-text">视频</text>
+                </view>
+                <view class="media-play" wx:if="{{item.type === 'video'}}">
+                    <text class="media-play-icon">▶</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty" wx:else>
+            <view class="empty-mark">+</view>
+            <text class="empty-title">还没有实拍素材</text>
+            <text class="empty-desc">上传您的实拍图片和视频，客户在首页就能看到真实的车辆。</text>
+            <view class="btn btn-primary btn-sm empty-action" hover-class="btn-hover" bindtap="goUpload">上传实拍图片 / 视频</view>
+        </view>
+    </view>
+
+    <!-- 为什么选我们 -->
+    <view class="section">
+        <view class="section-head">
+            <text class="section-title">为什么选我们</text>
+        </view>
+        <view class="card why-card">
+            <view class="why-item" wx:for="{{reasons}}" wx:key="id">
+                <view class="why-num">{{index + 1}}</view>
+                <view class="why-text">
+                    <text class="why-title">{{item.title}}</text>
+                    <text class="why-desc">{{item.desc}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 底部 CTA -->
+    <view class="section">
+        <view class="cta-card">
+            <text class="cta-title">还在纠结油车还是电车？</text>
+            <text class="cta-desc">留下电话，顾问按您的线路出一版购车与运营测算，不推销、先算账。</text>
+            <view class="btn btn-hero-primary btn-block cta-btn" hover-class="btn-hover" bindtap="goLead">免费获取购车方案</view>
+        </view>
+    </view>
+
+    <view class="footer">
+        <text class="footer-text">{{brand.name}} · {{brand.serviceHours}}</text>
+    </view>
+</view>

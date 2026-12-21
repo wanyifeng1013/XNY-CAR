@@ -1,0 +1,12 @@
+# 依赖（小程序 npm 依赖本地安装，不进仓库）
+node_modules/
+miniprogram_npm/
+package-lock.json
+
+# WorkBuddy 本地工作数据
+.workbuddy/
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+*.log

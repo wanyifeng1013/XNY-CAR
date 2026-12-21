@@ -1,0 +1,157 @@
+.head {
+    padding: 36rpx 32rpx 0;
+}
+
+.head-title {
+    display: block;
+    font-size: 48rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    line-height: 1.3;
+}
+
+.head-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: #6b7a75;
+}
+
+.stats {
+    display: flex;
+    margin-top: 36rpx;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28rpx 24rpx;
+    border-radius: 28rpx;
+    background: #ffffff;
+}
+
+.stat + .stat {
+    margin-left: 16rpx;
+}
+
+.stat-hover {
+    background: #f7faf9;
+}
+
+.stat-num {
+    font-size: 56rpx;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0e7c66;
+}
+
+.stat-label {
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: #6b7a75;
+}
+
+.menu {
+    padding: 8rpx 32rpx;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30rpx 0;
+}
+
+.menu-item + .menu-item {
+    border-top: 2rpx solid #eef2f0;
+}
+
+.menu-item-hover {
+    opacity: 0.7;
+}
+
+.menu-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #10211c;
+}
+
+.menu-desc {
+    margin-top: 4rpx;
+    font-size: 23rpx;
+    color: #6b7a75;
+}
+
+.menu-right {
+    display: flex;
+    align-items: center;
+    margin-left: 20rpx;
+}
+
+.menu-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44rpx;
+    height: 44rpx;
+    padding: 0 12rpx;
+    margin-right: 12rpx;
+    border-radius: 22rpx;
+    background: #eaf4f0;
+    color: #0e7c66;
+    font-size: 22rpx;
+    font-weight: 700;
+}
+
+.menu-badge-strong {
+    background: #0e7c66;
+    color: #ffffff;
+}
+
+.menu-arrow {
+    font-size: 40rpx;
+    line-height: 1;
+    color: #b8c4c0;
+}
+
+.tip-card {
+    padding: 32rpx;
+    border-radius: 28rpx;
+    background: #eaf1ee;
+}
+
+.tip-title {
+    display: block;
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #1f332d;
+}
+
+.tip-text {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #5b6b66;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56rpx 32rpx 0;
+}
+
+.footer-text {
+    font-size: 22rpx;
+    line-height: 1.8;
+    color: #9aa8a4;
+}

@@ -1,0 +1,54 @@
+<view class="page">
+    <view class="head">
+        <text class="head-title">找到适合您线路的车</text>
+        <text class="head-desc">{{total}} 款主力车型，按工况选，不花冤枉钱</text>
+    </view>
+
+    <scroll-view class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+            class="chip {{active === item ? 'chip-active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="*this"
+            data-name="{{item}}"
+            bindtap="onPickCategory"
+        >{{item}}</view>
+    </scroll-view>
+
+    <view class="list">
+        <view
+            class="car-card"
+            wx:for="{{trucks}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            hover-class="car-card-hover"
+            bindtap="goTruck"
+        >
+            <view class="car-cover" style="background: linear-gradient(135deg, {{item.coverFrom}}, {{item.coverTo}});">
+                <text class="car-model">{{item.model}}</text>
+                <text class="car-tag">{{item.tag}}</text>
+            </view>
+            <view class="car-body">
+                <text class="car-name">{{item.name}}</text>
+                <text class="car-scene">{{item.sceneTag}}</text>
+                <view class="car-specs">
+                    <text class="car-spec">续航 {{item.range}}</text>
+                    <text class="car-spec">{{item.powerShort}}</text>
+                </view>
+                <view class="car-foot">
+                    <text class="car-price">{{item.price}}</text>
+                    <text class="car-arrow">查看详情 ›</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="helper" bindtap="goAdvisor">
+        <view class="helper-text">
+            <text class="helper-title">不知道选哪款？</text>
+            <text class="helper-desc">告诉 AI 顾问您的线路和单程公里数，30 秒帮您缩小范围</text>
+        </view>
+        <text class="helper-arrow">›</text>
+    </view>
+
+    <text class="footnote">以上参数与价格为示例参考，最终以顾问报价与合同为准</text>
+</view>

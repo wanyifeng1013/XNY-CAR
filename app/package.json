@@ -1,0 +1,9 @@
+{
+  "name": "ev-truck-leads-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "新能源重卡获客智能体微信小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.4"
+  }
+}

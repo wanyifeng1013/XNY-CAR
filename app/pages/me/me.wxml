@@ -1,0 +1,82 @@
+<view class="page">
+    <view class="head">
+        <text class="head-title">获客工作台</text>
+        <text class="head-desc">{{brand.name}} · 管理实拍素材与客户线索</text>
+    </view>
+
+    <view class="section stats">
+        <view class="stat" hover-class="stat-hover" bindtap="goLeads">
+            <text class="stat-num">{{leadCount}}</text>
+            <text class="stat-label">客户线索</text>
+        </view>
+        <view class="stat" hover-class="stat-hover" bindtap="goUpload">
+            <text class="stat-num">{{mediaCount}}</text>
+            <text class="stat-label">实拍素材</text>
+        </view>
+        <view class="stat" hover-class="stat-hover" bindtap="goCatalog">
+            <text class="stat-num">{{truckCount}}</text>
+            <text class="stat-label">在售车型</text>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="section-head">
+            <text class="section-title">常用功能</text>
+        </view>
+        <view class="card menu">
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goUpload">
+                <view class="menu-text">
+                    <text class="menu-title">上传实拍图片 / 视频</text>
+                    <text class="menu-desc">把车辆实拍、交付现场发到首页展示</text>
+                </view>
+                <view class="menu-right">
+                    <text class="menu-badge" wx:if="{{mediaCount > 0}}">{{mediaCount}}</text>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goLeads">
+                <view class="menu-text">
+                    <text class="menu-title">客户线索</text>
+                    <text class="menu-desc">查看访客留下的姓名、电话和需求</text>
+                </view>
+                <view class="menu-right">
+                    <text class="menu-badge menu-badge-strong" wx:if="{{leadCount > 0}}">{{leadCount}}</text>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goAdvisor">
+                <view class="menu-text">
+                    <text class="menu-title">AI 选车顾问</text>
+                    <text class="menu-desc">续航、补能、省钱、选型，随时问</text>
+                </view>
+                <view class="menu-right">
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goCatalog">
+                <view class="menu-text">
+                    <text class="menu-title">车型资料</text>
+                    <text class="menu-desc">查看全部在售车型与参考价</text>
+                </view>
+                <view class="menu-right">
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="tip-card">
+            <text class="tip-title">数据保存在这台手机上</text>
+            <text class="tip-text">当前版本不联网：上传的素材、客户线索和聊天记录都保存在本机微信里，换手机或删除小程序后会丢失。需要多设备同步、云端备份，联系开发者升级为云端版即可。</text>
+        </view>
+    </view>
+
+    <view class="footer">
+        <text class="footer-text">{{brand.name}} · 获客智能体 v1.0.0</text>
+        <text class="footer-text">{{brand.serviceHours}}</text>
+    </view>
+</view>
