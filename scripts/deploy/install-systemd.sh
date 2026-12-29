@@ -32,10 +32,13 @@ if [[ ! -f "${ENV_FILE}" ]]; then
     printf 'DB_PATH=%s/evt.sqlite\n' "${DATA_DIR}"
     printf 'UPLOAD_DIR=%s\n' "${UPLOAD_DIR}"
   } > "${ENV_FILE}"
+  chown www:www "${ENV_FILE}"
   chmod 600 "${ENV_FILE}"
   echo "ADMIN_USERNAME=${ADMIN_USERNAME}"
   echo "ADMIN_PASSWORD=${ADMIN_PASSWORD}"
 else
+  chown www:www "${ENV_FILE}"
+  chmod 600 "${ENV_FILE}"
   echo "检测到已有 ${ENV_FILE}，保留现有管理员密码。"
 fi
 
