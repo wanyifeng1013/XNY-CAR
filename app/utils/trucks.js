@@ -1,3 +1,5 @@
+const api = require('./api');
+
 /**
  * 品牌与车型资料（示例数据）
  *
@@ -171,10 +173,28 @@ function filterTrucks(category) {
     return TRUCKS.filter((item) => item.category === category);
 }
 
+async function fetchTrucks(category) {
+    const query = category && category !== '全部'
+        ? `?category=${encodeURIComponent(category)}`
+        : '';
+    return api.request(`/api/trucks${query}`);
+}
+
+async function fetchTruckById(id) {
+    return api.request(`/api/trucks/${encodeURIComponent(id)}`);
+}
+
+async function fetchSettings() {
+    return api.request('/api/settings');
+}
+
 module.exports = {
     BRAND,
     TRUCKS,
     CATEGORIES,
     getTruckById,
     filterTrucks,
+    fetchTrucks,
+    fetchTruckById,
+    fetchSettings,
 };

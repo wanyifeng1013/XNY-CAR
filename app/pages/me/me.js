@@ -1,4 +1,4 @@
-const { BRAND, TRUCKS } = require('../../utils/trucks');
+const { BRAND, TRUCKS, fetchTrucks, fetchSettings } = require('../../utils/trucks');
 const store = require('../../utils/store');
 
 Page({
@@ -13,11 +13,23 @@ Page({
         this.refresh();
     },
 
-    refresh() {
-        this.setData({
-            leadCount: store.listLeads().length,
-            mediaCount: store.listMedia().length,
-        });
+    async refresh() {
+        try {
+            const result = await Promise.all([
+                store.listLeads(),
+                store.listMedia(),
+                fetchTrucks(),
+                fetchSettings(),
+            ]);
+            this.setData({
+                leadCount: result[0].length,
+                mediaCount: result[1].length,
+                truckCount: result[2].length,
+                brand: result[3].brand,
+            });
+        } catch (error) {
+            wx.showToast({ title: error.message || '统计加载失败', icon: 'none' });
+        }
     },
 
     goUpload() {

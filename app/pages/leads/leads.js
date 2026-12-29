@@ -11,11 +11,16 @@ Page({
         this.refresh();
     },
 
-    refresh() {
-        const leads = store.listLeads().map((item) => Object.assign({}, item, {
-            timeText: formatShort(item.createdAt),
-        }));
-        this.setData({ leads, total: leads.length });
+    async refresh() {
+        try {
+            const allLeads = await store.listLeads();
+            const leads = allLeads.map((item) => Object.assign({}, item, {
+                timeText: formatShort(item.createdAt),
+            }));
+            this.setData({ leads, total: leads.length });
+        } catch (error) {
+            wx.showToast({ title: error.message || '线索加载失败', icon: 'none' });
+        }
     },
 
     onCopyPhone(event) {
@@ -33,11 +38,15 @@ Page({
             content: '删除后不可恢复，确定删除这条线索吗？',
             confirmText: '删除',
             confirmColor: '#c0392b',
-            success: (res) => {
+            success: async (res) => {
                 if (!res.confirm) {
                     return;
                 }
-                store.removeLead(id);
+                const result = await store.removeLead(id);
+                if (!result.ok) {
+                    wx.showToast({ title: result.error || '删除失败', icon: 'none' });
+                    return;
+                }
                 this.refresh();
                 wx.showToast({ title: '已删除', icon: 'none' });
             },

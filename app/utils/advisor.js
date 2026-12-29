@@ -8,13 +8,40 @@
 const { TRUCKS, getTruckById } = require('./trucks');
 
 const WELCOME_TEXT = '您好，我是绿途新能源重卡的 AI 选车顾问。\n可以问我：续航够不够、怎么补能、比柴油车省多少钱、哪款车适合您的线路。';
+let activeTrucks = TRUCKS.slice();
+let activeBrandName = '绿途新能源重卡';
 
 const QUICK_TOPICS = ['续航能跑多远', '充电 / 换电方便吗', '比柴油车省多少钱', '推荐一款车', '购车多少钱', '质保怎么样'];
 
 const LEAD_QUICK = '预约顾问回电';
 
+function setCatalog(trucks, brandName) {
+    if (Array.isArray(trucks) && trucks.length) {
+        activeTrucks = trucks.slice();
+    }
+    if (brandName) {
+        activeBrandName = String(brandName);
+    }
+}
+
+function currentTruck(id) {
+    for (let i = 0; i < activeTrucks.length; i += 1) {
+        if (activeTrucks[i].id === id) {
+            return activeTrucks[i];
+        }
+    }
+    return getTruckById(id);
+}
+
+function welcomeText() {
+    return `您好，我是${activeBrandName}的 AI 选车顾问。\n可以问我：续航够不够、怎么补能、比柴油车省多少钱、哪款车适合您的线路。`;
+}
+
 function moneyLine(id) {
-    const t = getTruckById(id);
+    const t = currentTruck(id);
+    if (!t) {
+        return '对应车型';
+    }
     return `${t.name}：${t.range}，${t.battery}，补贴后 ${t.price}`;
 }
 
@@ -231,7 +258,7 @@ const RULES = [
         keywords: ['你好', '您好', '在吗', '你是谁', '你能做什么', 'hi', 'hello', '嗨', '哈喽', '介绍'],
         reply() {
             return {
-                text: WELCOME_TEXT,
+                text: welcomeText(),
                 quickReplies: QUICK_TOPICS.slice(0, 4),
                 needLead: false,
             };
@@ -253,7 +280,7 @@ const RULES = [
         keywords: ['你们是谁', '公司', '厂家', '品牌', '在哪里', '地址', '门店在哪'],
         reply() {
             return {
-                text: '我们是绿途新能源重卡，专注纯电、换电、增程重卡，提供选车、建桩、金融、售后一站式方案。\n您是在看车，还是想先了解运营成本？',
+                text: `我们是${activeBrandName}，专注纯电、换电、增程重卡，提供选车、建桩、金融、售后一站式方案。\n您是在看车，还是想先了解运营成本？`,
                 quickReplies: ['推荐一款车', '比柴油车省多少钱', LEAD_QUICK],
                 needLead: false,
             };
@@ -270,8 +297,8 @@ const FALLBACK = {
 
 /* 问到具体车型时，直接介绍这款车 */
 function replyTruck(text) {
-    for (let i = 0; i < TRUCKS.length; i += 1) {
-        const truck = TRUCKS[i];
+    for (let i = 0; i < activeTrucks.length; i += 1) {
+        const truck = activeTrucks[i];
         if (text.indexOf(truck.model.toLowerCase()) !== -1) {
             return {
                 text:
@@ -362,7 +389,7 @@ function reply(input) {
 function welcomeMessage() {
     return {
         role: 'assistant',
-        text: WELCOME_TEXT,
+        text: welcomeText(),
         quickReplies: QUICK_TOPICS.slice(0, 4),
         needLead: false,
     };
@@ -372,6 +399,7 @@ module.exports = {
     WELCOME_TEXT,
     QUICK_TOPICS,
     LEAD_QUICK,
+    setCatalog,
     reply,
     welcomeMessage,
 };

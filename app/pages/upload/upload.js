@@ -12,20 +12,29 @@ Page({
         this.refresh();
     },
 
-    refresh() {
-        const items = store.listMedia().map((item) => Object.assign({}, item, {
-            timeText: formatShort(item.createdAt),
-        }));
-        this.setData({ items });
+    async refresh() {
+        try {
+            const allItems = await store.listMedia();
+            const items = allItems.map((item) => Object.assign({}, item, {
+                filePath: item.fileUrl,
+                poster: item.posterUrl || '',
+                timeText: formatShort(item.createdAt),
+            }));
+            this.setData({ items });
+        } catch (error) {
+            this.setData({ items: [] });
+            wx.showToast({ title: error.message || '素材加载失败', icon: 'none' });
+        }
     },
 
-    onChoose() {
+    async onChoose() {
         if (this.data.uploading) {
             return;
         }
         this.setData({ uploading: true });
 
-        media.pickAndSave(9).then((result) => {
+        try {
+            const result = await media.pickAndSave(9);
             if (!result.ok) {
                 this.setData({ uploading: false });
                 if (!result.cancelled) {
@@ -40,10 +49,17 @@ Page({
                 const payload = result.list.map((item) => Object.assign({}, item, {
                     title: `${item.type === 'video' ? '实拍视频' : '实拍图片'} ${stamp}`,
                 }));
-                const added = store.addMedia(payload);
+                const added = await store.addMedia(payload);
                 if (!added.ok) {
                     this.setData({ uploading: false });
-                    wx.showToast({ title: added.error || '保存失败，请重试', icon: 'none' });
+                    saved = added.data || [];
+                    this.refresh();
+                    wx.showToast({
+                        title: saved.length
+                            ? `已上传 ${saved.length} 个，其余上传失败`
+                            : (added.error || '上传失败，请重试'),
+                        icon: 'none',
+                    });
                     return;
                 }
                 saved = added.data;
@@ -57,15 +73,15 @@ Page({
                 return;
             }
 
-            const notPersisted = saved.some((item) => item.persisted === false);
-            if (notPersisted) {
-                wx.showToast({ title: `已添加 ${saved.length} 个，本机空间不足，重启后可能失效`, icon: 'none', duration: 2500 });
-            } else if (result.skipped > 0) {
-                wx.showToast({ title: `已保存 ${saved.length} 个，${result.skipped} 个过大已跳过`, icon: 'none' });
+            if (result.skipped > 0) {
+                wx.showToast({ title: `已上传 ${saved.length} 个，${result.skipped} 个过大已跳过`, icon: 'none' });
             } else {
-                wx.showToast({ title: `已保存 ${saved.length} 个素材`, icon: 'success' });
+                wx.showToast({ title: `已上传 ${saved.length} 个素材`, icon: 'success' });
             }
-        });
+        } catch (error) {
+            this.setData({ uploading: false });
+            wx.showToast({ title: error.message || '上传失败，请稍后重试', icon: 'none' });
+        }
     },
 
     onPreview(event) {
@@ -93,13 +109,17 @@ Page({
             content: '删除后首页将不再展示这个素材，确定删除吗？',
             confirmText: '删除',
             confirmColor: '#c0392b',
-            success: (res) => {
+            success: async (res) => {
                 if (!res.confirm) {
                     return;
                 }
-                store.removeMedia(id);
+                const result = await store.removeMedia(id);
+                if (!result.ok) {
+                    wx.showToast({ title: result.error || '删除失败', icon: 'none' });
+                    return;
+                }
                 if (target) {
-                    media.removeFiles([target.filePath, target.poster]);
+                    media.removeFiles([target.localPath, target.localPoster]);
                 }
                 this.refresh();
                 wx.showToast({ title: '已删除', icon: 'none' });

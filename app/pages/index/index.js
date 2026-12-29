@@ -1,4 +1,4 @@
-const { BRAND, TRUCKS } = require('../../utils/trucks');
+const { BRAND, TRUCKS, fetchTrucks, fetchSettings } = require('../../utils/trucks');
 const store = require('../../utils/store');
 
 const REASONS = [
@@ -19,20 +19,72 @@ const REASONS = [
     },
 ];
 
+const DEFAULT_SITE = {
+    brand: BRAND,
+    homepage: {
+        hero: {
+            titleLine1: '每一公里，',
+            titleLine2: '都在为您省钱',
+        },
+        stats: [
+            { value: '≈1.2 元', label: '每公里电费' },
+            { value: '8 年', label: '三电质保' },
+            { value: '40 分钟', label: '双枪快充' },
+        ],
+        calc: {
+            title: '算一笔账',
+            tag: '按年跑 10 万公里估算',
+            amount: '12 万+',
+            unit: '元 / 年',
+            desc: '柴油重卡约 2.3 元/公里，纯电重卡约 1.2 元/公里，光能源费用一年就省这么多。',
+        },
+        reasons: REASONS,
+    },
+};
+
 Page({
     data: {
         brand: BRAND,
+        site: DEFAULT_SITE,
         reasons: REASONS,
         trucks: [],
         media: [],
     },
 
     onShow() {
-        const allMedia = store.listMedia();
-        this.setData({
-            trucks: TRUCKS.slice(0, 3),
-            media: allMedia.slice(0, 4),
-        });
+        this.refresh();
+    },
+
+    async refresh() {
+        try {
+            const result = await Promise.all([
+                fetchTrucks(),
+                store.listMedia(),
+                fetchSettings(),
+            ]);
+            this.setData({
+                trucks: (result[0] || []).slice(0, 3),
+                media: (result[1] || []).slice(0, 4).map((item) => Object.assign({}, item, {
+                    filePath: item.fileUrl,
+                    poster: item.posterUrl || '',
+                })),
+                brand: result[2].brand,
+                site: result[2],
+                reasons: result[2].homepage.reasons || REASONS,
+            });
+        } catch (error) {
+            this.setData({
+                trucks: TRUCKS.slice(0, 3),
+                media: [],
+                brand: BRAND,
+                site: DEFAULT_SITE,
+                reasons: REASONS,
+            });
+            if (!this.apiWarned) {
+                this.apiWarned = true;
+                wx.showToast({ title: '后端未连接，暂用内置车型', icon: 'none' });
+            }
+        }
     },
 
     goCatalog() {
@@ -41,10 +93,6 @@ Page({
 
     goAdvisor() {
         wx.switchTab({ url: '/pages/advisor/advisor' });
-    },
-
-    goUpload() {
-        wx.navigateTo({ url: '/pages/upload/upload' });
     },
 
     goLead() {

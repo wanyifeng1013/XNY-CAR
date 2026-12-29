@@ -1,0 +1,15 @@
+{
+  "name": "ev-truck-leads-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "新能源重卡小程序 Node.js + SQLite 后端",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

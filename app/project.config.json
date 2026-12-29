@@ -11,6 +11,18 @@
         "value": "node_modules"
       },
       {
+        "type": "folder",
+        "value": "pages/me"
+      },
+      {
+        "type": "folder",
+        "value": "pages/leads"
+      },
+      {
+        "type": "folder",
+        "value": "pages/upload"
+      },
+      {
         "type": "file",
         "value": "package-lock.json"
       }
@@ -22,7 +34,7 @@
     "es6": true,
     "minified": true,
     "postcss": true,
-    "urlCheck": true
+    "urlCheck": false
   },
   "compileType": "miniprogram",
   "appid": "wxf6e5e809167828ed",

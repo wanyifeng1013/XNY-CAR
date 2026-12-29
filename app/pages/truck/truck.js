@@ -1,4 +1,4 @@
-const { getTruckById } = require('../../utils/trucks');
+const { getTruckById, fetchTruckById } = require('../../utils/trucks');
 const store = require('../../utils/store');
 
 Page({
@@ -8,8 +8,16 @@ Page({
         notFound: false,
     },
 
-    onLoad(query) {
-        const truck = getTruckById(query && query.id);
+    async onLoad(query) {
+        let truck = null;
+        try {
+            truck = await fetchTruckById(query && query.id);
+        } catch (error) {
+            truck = getTruckById(query && query.id);
+            if (truck) {
+                wx.showToast({ title: '后端未连接，暂用内置车型', icon: 'none' });
+            }
+        }
         if (!truck) {
             this.setData({ notFound: true });
             return;

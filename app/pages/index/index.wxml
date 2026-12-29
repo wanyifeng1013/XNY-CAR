@@ -4,8 +4,8 @@
         <view class="hero-glow"></view>
         <text class="hero-eyebrow">{{brand.name}} · 纯电 / 换电 / 增程</text>
         <view class="hero-title">
-            <text class="hero-line">每一公里，</text>
-            <text class="hero-line">都在为您省钱</text>
+            <text class="hero-line">{{site.homepage.hero.titleLine1}}</text>
+            <text class="hero-line">{{site.homepage.hero.titleLine2}}</text>
         </view>
         <text class="hero-sub">{{brand.tagline}}</text>
 
@@ -15,20 +15,13 @@
         </view>
 
         <view class="hero-stats">
-            <view class="hero-stat">
-                <text class="hero-stat-num">≈1.2 元</text>
-                <text class="hero-stat-label">每公里电费</text>
-            </view>
-            <view class="hero-stat-divider"></view>
-            <view class="hero-stat">
-                <text class="hero-stat-num">8 年</text>
-                <text class="hero-stat-label">三电质保</text>
-            </view>
-            <view class="hero-stat-divider"></view>
-            <view class="hero-stat">
-                <text class="hero-stat-num">40 分钟</text>
-                <text class="hero-stat-label">双枪快充</text>
-            </view>
+            <block wx:for="{{site.homepage.stats}}" wx:key="label">
+                <view class="hero-stat">
+                    <text class="hero-stat-num">{{item.value}}</text>
+                    <text class="hero-stat-label">{{item.label}}</text>
+                </view>
+                <view class="hero-stat-divider" wx:if="{{index !== site.homepage.stats.length - 1}}"></view>
+            </block>
         </view>
     </view>
 
@@ -36,14 +29,14 @@
     <view class="section calc-wrap">
         <view class="card calc-card">
             <view class="calc-head">
-                <text class="calc-title">算一笔账</text>
-                <text class="calc-tag">按年跑 10 万公里估算</text>
+                <text class="calc-title">{{site.homepage.calc.title}}</text>
+                <text class="calc-tag">{{site.homepage.calc.tag}}</text>
             </view>
             <view class="calc-main">
-                <text class="calc-num">12 万+</text>
-                <text class="calc-unit">元 / 年</text>
+                <text class="calc-num">{{site.homepage.calc.amount}}</text>
+                <text class="calc-unit">{{site.homepage.calc.unit}}</text>
             </view>
-            <text class="calc-desc">柴油重卡约 2.3 元/公里，纯电重卡约 1.2 元/公里，光能源费用一年就省这么多。</text>
+            <text class="calc-desc">{{site.homepage.calc.desc}}</text>
             <view class="btn btn-primary calc-btn" hover-class="btn-hover" bindtap="askCalc">帮我算省多少</view>
         </view>
     </view>
@@ -82,7 +75,7 @@
     <view class="section">
         <view class="section-head">
             <text class="section-title">实拍现场</text>
-            <text class="section-more" bindtap="goUpload">上传素材 ›</text>
+            <text class="section-more">真实车辆现场</text>
         </view>
 
         <view class="media-grid" wx:if="{{media.length > 0}}">
@@ -111,8 +104,7 @@
         <view class="empty" wx:else>
             <view class="empty-mark">+</view>
             <text class="empty-title">还没有实拍素材</text>
-            <text class="empty-desc">上传您的实拍图片和视频，客户在首页就能看到真实的车辆。</text>
-            <view class="btn btn-primary btn-sm empty-action" hover-class="btn-hover" bindtap="goUpload">上传实拍图片 / 视频</view>
+            <text class="empty-desc">商家上传实拍图片和视频后，会在这里展示真实的车辆现场。</text>
         </view>
     </view>
 

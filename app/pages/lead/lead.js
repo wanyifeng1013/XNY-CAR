@@ -1,4 +1,4 @@
-const { BRAND, TRUCKS } = require('../../utils/trucks');
+const { BRAND, TRUCKS, fetchTrucks, fetchSettings } = require('../../utils/trucks');
 const store = require('../../utils/store');
 
 const PHONE_RE = /^1[3-9]\d{9}$/;
@@ -19,14 +19,26 @@ Page({
         submittedName: '',
     },
 
-    onLoad(query) {
+    async onLoad(query) {
+        let trucks = TRUCKS;
+        let brand = BRAND;
+        try {
+            const loaded = await Promise.all([fetchTrucks(), fetchSettings()]);
+            trucks = loaded[0];
+            brand = loaded[1].brand;
+        } catch (_) {
+            // 表单仍可用；提交时会明确提示后端未连接。
+        }
+        const truckNames = ['暂未确定'].concat(trucks.map((item) => item.name));
         const patch = {};
+        patch.brand = brand;
+        patch.truckNames = truckNames;
         if (query && query.source) {
             patch.source = decodeURIComponent(query.source);
         }
         if (query && query.truck) {
             const truckName = decodeURIComponent(query.truck);
-            const index = this.data.truckNames.indexOf(truckName);
+            const index = truckNames.indexOf(truckName);
             if (index >= 0) {
                 patch.truckIndex = index;
             }
@@ -50,7 +62,7 @@ Page({
         this.setData({ truckIndex: Number(event.detail.value) });
     },
 
-    submit() {
+    async submit() {
         if (this.data.submitting) {
             return;
         }
@@ -68,7 +80,7 @@ Page({
 
         this.setData({ submitting: true, error: '', errorField: '' });
 
-        const result = store.addLead({
+        const result = await store.addLead({
             name,
             phone,
             need: this.data.need,

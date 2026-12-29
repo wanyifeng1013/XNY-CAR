@@ -70,8 +70,8 @@
 
     <view class="section">
         <view class="tip-card">
-            <text class="tip-title">数据保存在这台手机上</text>
-            <text class="tip-text">当前版本不联网：上传的素材、客户线索和聊天记录都保存在本机微信里，换手机或删除小程序后会丢失。需要多设备同步、云端备份，联系开发者升级为云端版即可。</text>
+            <text class="tip-title">数据已接入云端数据库</text>
+            <text class="tip-text">上传的素材、客户线索和聊天记录会保存到服务端数据库，后台修改车型和首页内容后，小程序重新进入页面即可同步显示。</text>
         </view>
     </view>
 

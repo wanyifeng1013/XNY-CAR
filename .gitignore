@@ -11,5 +11,18 @@ package-lock.json
 Thumbs.db
 *.log
 
+# 后端运行时数据库与本地上传素材
+server/data/*.sqlite
+server/data/*.sqlite-*
+server/uploads/*
+!server/uploads/.gitkeep
+server/.env
+
+# Vue 3 管理后台构建产物
+admin/dist/
+
+# 真机预览二维码、上传回执等临时验收产物
+artifacts/
+
 # WorkBuddy 应用预览卡标记（内部文件，不进仓库）
 .wbapp_*.genie

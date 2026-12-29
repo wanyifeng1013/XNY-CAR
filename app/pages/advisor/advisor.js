@@ -1,5 +1,6 @@
 const advisor = require('../../utils/advisor');
 const store = require('../../utils/store');
+const { fetchTrucks, fetchSettings } = require('../../utils/trucks');
 
 let seq = 0;
 
@@ -29,11 +30,26 @@ Page({
         quickTopics: advisor.QUICK_TOPICS,
     },
 
-    onLoad() {
-        let messages = store.loadChat();
+    async onLoad() {
+        let chatError = null;
+        const loaded = await Promise.all([
+            store.loadChat().catch((error) => {
+                chatError = error;
+                return [];
+            }),
+            fetchTrucks().catch(() => null),
+            fetchSettings().catch(() => null),
+        ]);
+        if (loaded[1] && loaded[2]) {
+            advisor.setCatalog(loaded[1], loaded[2].brand.name);
+        }
+        if (chatError) {
+            wx.showToast({ title: chatError.message || '聊天记录加载失败', icon: 'none' });
+        }
+        let messages = loaded[0];
         if (!messages.length) {
             messages = [buildWelcome()];
-            store.saveChat(messages);
+            store.saveChat(messages).catch(() => {});
         }
         this.setData({ messages }, () => this.scrollToBottom());
     },
@@ -90,7 +106,7 @@ Page({
 
         const current = messages;
 
-        setTimeout(() => {
+        setTimeout(async () => {
             const result = advisor.reply(text);
             const replyMessage = {
                 id: nextId(),
@@ -101,8 +117,12 @@ Page({
                 ts: Date.now(),
             };
             const next = current.concat(replyMessage);
-            store.saveChat(next);
             this.setData({ messages: next, typing: false }, () => this.scrollToBottom());
+            try {
+                await store.saveChat(next);
+            } catch (error) {
+                wx.showToast({ title: error.message || '聊天记录保存失败', icon: 'none' });
+            }
         }, 520);
     },
 
@@ -112,12 +132,17 @@ Page({
             content: '清空后顾问会重新和您打招呼，确定清空吗？',
             confirmText: '清空',
             confirmColor: '#0e7c66',
-            success: (res) => {
+            success: async (res) => {
                 if (!res.confirm) {
                     return;
                 }
                 const messages = [buildWelcome()];
-                store.saveChat(messages);
+                try {
+                    await store.saveChat(messages);
+                } catch (error) {
+                    wx.showToast({ title: error.message || '清空失败，请稍后重试', icon: 'none' });
+                    return;
+                }
                 this.setData({ messages, typing: false }, () => this.scrollToBottom());
             },
         });
