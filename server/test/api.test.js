@@ -97,9 +97,14 @@ test('客户小程序只开放浏览、留资和隔离的顾问会话', async ()
 
 test('Vue 管理后台登录、编辑和公开接口同步', async () => {
     const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'evt-admin-test-'));
+    const adminDistDir = path.join(tempRoot, 'admin-dist');
+    fs.mkdirSync(path.join(adminDistDir, 'assets'), { recursive: true });
+    fs.writeFileSync(path.join(adminDistDir, 'index.html'), '<!doctype html><div id="app">Vue Admin</div>');
+    fs.writeFileSync(path.join(adminDistDir, 'assets', 'app.js'), 'console.log("admin")');
     const backend = createBackend({
         dbPath: path.join(tempRoot, 'test.sqlite'),
         uploadDir: path.join(tempRoot, 'uploads'),
+        adminDistDir,
         adminUsername: 'admin',
         adminPassword: 'TestPass123!',
         quiet: true,
@@ -108,6 +113,13 @@ test('Vue 管理后台登录、编辑和公开接口同步', async () => {
     const base = `http://127.0.0.1:${address.port}`;
 
     try {
+        const adminPage = await fetch(`${base}/`);
+        assert.equal(adminPage.headers.get('content-type'), 'text/html; charset=utf-8');
+        assert.match(await adminPage.text(), /Vue Admin/);
+        const adminAsset = await fetch(`${base}/assets/app.js`);
+        assert.equal(adminAsset.status, 200);
+        assert.match(adminAsset.headers.get('content-type'), /javascript/);
+
         const unauthorized = await fetch(`${base}/api/admin/dashboard`);
         assert.equal(unauthorized.status, 401);
 

@@ -303,6 +303,12 @@ function contentTypeFor(filename) {
         '.mov': 'video/quicktime',
         '.m4v': 'video/x-m4v',
         '.3gp': 'video/3gpp',
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'text/javascript; charset=utf-8',
+        '.css': 'text/css; charset=utf-8',
+        '.json': 'application/json; charset=utf-8',
+        '.svg': 'image/svg+xml',
+        '.ico': 'image/x-icon',
     }[ext] || 'application/octet-stream';
 }
 
@@ -391,6 +397,8 @@ function createBackend(options) {
     const configuredOrigin = settings.publicBaseUrl || process.env.PUBLIC_BASE_URL || '';
     const adminUsername = settings.adminUsername || process.env.ADMIN_USERNAME || DEFAULT_ADMIN_USERNAME;
     const adminPassword = settings.adminPassword || process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
+    const adminDistSetting = settings.adminDistDir || process.env.ADMIN_DIST_DIR || '';
+    const adminDistDir = adminDistSetting ? path.resolve(adminDistSetting) : '';
 
     const server = http.createServer(async (req, res) => {
         setCors(req, res);
@@ -404,6 +412,32 @@ function createBackend(options) {
             const url = new URL(req.url || '/', 'http://localhost');
             const pathname = decodeURIComponent(url.pathname);
             const origin = publicOrigin(req, configuredOrigin);
+
+            // 生产部署时由同一个 Node 服务托管 Vue 3 构建产物，减少额外反向代理依赖。
+            if (
+                req.method === 'GET'
+                && adminDistDir
+                && (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/assets/'))
+            ) {
+                const indexFile = path.join(adminDistDir, 'index.html');
+                const relativePath = pathname === '/' || pathname === '/index.html'
+                    ? 'index.html'
+                    : pathname.replace(/^\/+/, '');
+                const target = path.resolve(adminDistDir, relativePath);
+                const insideDist = target === adminDistDir || target.startsWith(`${adminDistDir}${path.sep}`);
+                if (insideDist && fs.existsSync(target) && fs.statSync(target).isFile()) {
+                    const stat = fs.statSync(target);
+                    res.writeHead(200, {
+                        'Content-Type': contentTypeFor(target),
+                        'Content-Length': stat.size,
+                        'Cache-Control': pathname === '/' || pathname === '/index.html'
+                            ? 'no-cache'
+                            : 'public, max-age=31536000, immutable',
+                    });
+                    fs.createReadStream(target).pipe(res);
+                    return;
+                }
+            }
 
             if (req.method === 'GET' && pathname === '/') {
                 sendJson(res, 200, {
