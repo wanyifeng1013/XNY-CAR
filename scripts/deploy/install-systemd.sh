@@ -20,7 +20,7 @@ chmod 750 "${DATA_DIR}" "${UPLOAD_DIR}"
 
 if [[ ! -f "${ENV_FILE}" ]]; then
   if [[ -z "${ADMIN_PASSWORD:-}" ]]; then
-    ADMIN_PASSWORD="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 20)"
+    ADMIN_PASSWORD="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | cut -c1-20)"
   fi
   umask 077
   {
